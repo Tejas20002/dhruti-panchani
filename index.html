@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhruti Panchani – Dietitian &amp; Fitness Coach</title>
+<meta name="description" content="Dhruti Panchani is a certified nutrition expert and fitness coach. Check your BMI and daily calorie target free, then book a 1-on-1 consultation for a diet plan built just for you.">
+<link rel="canonical" href="https://dhruti.jaghitlabs.com/">
+<meta name="theme-color" content="#047857">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhruti.jaghitlabs.com/">
+<meta property="og:title" content="Dhruti Panchani – Dietitian & Fitness Coach">
+<meta property="og:description" content="Check your BMI and daily calorie target free, then book a 1-on-1 consultation for a diet plan built just for you.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+
+<!-- ============ Header ============ -->
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Dhruti Panchani, home">
+      <svg class="logo" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs>
+        <rect width="40" height="40" rx="12" fill="url(#lg)"/>
+        <path d="M11 29C11 18 18 11 30 11C30 23 23 29 13 29Z" fill="#fff"/>
+        <path d="M12.5 27.5L24 16" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text"><b>Dhruti Panchani</b><small>Dietitian &amp; Fitness Coach</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="navLinks" class="nav-links" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#stories">Success Stories</a>
+      <a href="#book" class="btn btn-primary btn-sm">Book a Call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="badge"><span class="dot" aria-hidden="true"></span>Certified nutrition expert &amp; fitness coach</p>
+      <h1>Achieve Your Health Goals with a Diet Built Just for You</h1>
+      <p class="sub">Dhruti Panchani is a certified nutrition expert who builds diet plans around your body, your routine and the food you already enjoy, then coaches you one-on-one as you follow them.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="#calculator">Calculate My Free Plan
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="btn btn-ghost btn-lg" href="#book">Book a Call</a>
+      </div>
+      <ul class="trust">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 1.8 3-.1.9 2.9 2.4 1.8-1 2.8 1 2.8-2.4 1.8-.9 2.9-3-.1L12 21l-2.4-1.8-3 .1-.9-2.9L3.3 14.6l1-2.8-1-2.8 2.4-1.8.9-2.9 3 .1Z"/><path d="M9 12l2 2 4-4"/></svg>Certified nutrition expert</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 7c0-1 1-1.5 1-2.5M12 7c0-1 1-1.5 1-2.5M16 7c0-1 1-1.5 1-2.5"/></svg>Plans with home food</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg>Ongoing 1-on-1 support</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" id="hero3d" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="blob"></div>
+      <canvas></canvas>
+      <div class="chip chip-a"><span class="chip-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg></span><span><b>Free BMI check</b><small>WHO categories</small></span></div>
+      <div class="chip chip-b"><span class="chip-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9Z"/></svg></span><span><b>Daily calorie target</b><small>Mifflin-St Jeor method</small></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Calculator ============ -->
+<section class="section tint" id="calculator">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Free health calculator</p>
+      <h2>Find your BMI and daily calorie target</h2>
+      <p>It takes about 30 seconds, and your details never leave your device.</p>
+    </div>
+
+    <div class="calc-grid">
+      <form id="calcForm" class="card calc-form" novalidate>
+        <fieldset>
+          <legend>Gender</legend>
+          <div class="seg">
+            <label><input type="radio" name="gender" id="gFemale" value="female" checked><span>Female</span></label>
+            <label><input type="radio" name="gender" id="gMale" value="male"><span>Male</span></label>
+          </div>
+        </fieldset>
+
+        <div class="row3">
+          <div class="field">
+            <label for="age">Age</label>
+            <div class="input"><input type="number" id="age" name="age" inputmode="numeric" min="18" max="80" placeholder="28" aria-describedby="ageErr"><span class="unit">yrs</span></div>
+            <p class="err" id="ageErr"></p>
+          </div>
+          <div class="field">
+            <label for="height">Height</label>
+            <div class="input"><input type="number" id="height" name="height" inputmode="decimal" min="120" max="230" placeholder="165" aria-describedby="heightErr"><span class="unit">cm</span></div>
+            <p class="err" id="heightErr"></p>
+          </div>
+          <div class="field">
+            <label for="weight">Weight</label>
+            <div class="input"><input type="number" id="weight" name="weight" inputmode="decimal" min="30" max="250" step="0.1" placeholder="68" aria-describedby="weightErr"><span class="unit">kg</span></div>
+            <p class="err" id="weightErr"></p>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Activity level</legend>
+          <div class="opts opts-2">
+            <label class="opt"><input type="radio" name="activity" id="aSed" value="sedentary"><span class="box"><b>Sedentary</b><small>Desk job, little or no exercise</small></span></label>
+            <label class="opt"><input type="radio" name="activity" id="aLight" value="light" checked><span class="box"><b>Lightly Active</b><small>Exercise 1–3 days a week</small></span></label>
+            <label class="opt"><input type="radio" name="activity" id="aMod" value="moderate"><span class="box"><b>Moderately Active</b><small>Exercise 3–5 days a week</small></span></label>
+            <label class="opt"><input type="radio" name="activity" id="aVery" value="very"><span class="box"><b>Very Active</b><small>Hard exercise 6–7 days a week</small></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Goal</legend>
+          <div class="opts opts-3">
+            <label class="opt"><input type="radio" name="goal" id="goLoss" value="loss" checked><span class="box goal"><span class="gi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/></svg></span><b>Weight Loss</b></span></label>
+            <label class="opt"><input type="radio" name="goal" id="goKeep" value="maintain"><span class="box goal"><span class="gi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9h14M5 15h14"/></svg></span><b>Maintain Weight</b></span></label>
+            <label class="opt"><input type="radio" name="goal" id="goGain" value="gain"><span class="box goal"><span class="gi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span><b>Muscle Gain</b></span></label>
+          </div>
+        </fieldset>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Calculate My Plan</button>
+        <p class="fine">For adults aged 18 to 80. These are estimates, not medical advice.</p>
+      </form>
+
+      <div class="res-col">
+        <div class="card results is-empty" id="results" aria-live="polite">
+          <p class="res-prompt" id="resPrompt">Fill in your details and tap <b>Calculate My Plan</b> to see your numbers here.</p>
+          <div class="res-body">
+            <div class="bmi-block">
+              <h3 class="res-title">Your BMI</h3>
+              <div class="gauge">
+                <svg viewBox="0 0 200 118" id="gauge" aria-hidden="true">
+                  <g id="gaugeArcs"></g>
+                  <g id="gaugeTicks" class="gticks"></g>
+                  <g id="needle"><path d="M97 100L100 30L103 100Z" fill="#0f172a"/><circle cx="100" cy="100" r="7" fill="#0f172a"/><circle cx="100" cy="100" r="3" fill="#fff"/></g>
+                </svg>
+                <div class="bmi-num"><b id="bmiVal">–</b></div>
+              </div>
+              <p class="cat-wrap"><span class="cat-chip" id="bmiCat">Waiting for your details</span></p>
+              <p class="bmi-range" id="bmiRange">A healthy BMI is 18.5 to 24.9.</p>
+              <p class="asian-note" id="asianNote" hidden>On the Asian scale Dhruti also uses, a BMI of 23 to 24.9 already counts as overweight.</p>
+            </div>
+            <div class="divider"></div>
+            <div class="kcal-block">
+              <h3 class="res-title">Your daily calorie target</h3>
+              <p class="kcal"><b id="kcalVal">–</b><span>kcal / day</span></p>
+              <p class="goal-note" id="goalNote">Based on the Mifflin-St Jeor equation.</p>
+              <ul class="breakdown">
+                <li><span>Resting burn (BMR)</span><b id="bdBmr">–</b></li>
+                <li><span id="bdActLabel">With your activity</span><b id="bdTdee">–</b></li>
+                <li><span>Goal adjustment</span><b id="bdAdj">–</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-box" id="ctaBox" hidden>
+          <h3>Want a custom meal plan tailored to these exact numbers?</h3>
+          <p>Book a 1-on-1 consultation call!</p>
+          <a class="btn btn-light btn-lg" href="#book" id="ctaBook">Book My Consultation Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ How it works ============ -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">How it works</p>
+      <h2>Three simple steps to a plan that fits your life</h2>
+    </div>
+    <div class="steps-wrap">
+    <div class="steps-track" aria-hidden="true"><span class="steps-fill"></span></div>
+    <ol class="steps">
+      <li class="step">
+        <span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8v3H8zM8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01"/></svg></span>
+        <span class="num">Step 1</span>
+        <h3>Calculate your free metrics</h3>
+        <p>Use the calculator above to see your BMI and the calories your body needs each day.</p>
+      </li>
+      <li class="step">
+        <span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></span>
+        <span class="num">Step 2</span>
+        <h3>Book a consultation call</h3>
+        <p>Pick a time that suits you. Dhruti talks through your goals, routine, food habits and health history.</p>
+      </li>
+      <li class="step">
+        <span class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10l1.5 1.5 3-3M8.5 16l1.5 1.5 3-3"/></svg></span>
+        <span class="num">Step 3</span>
+        <h3>Get your personalized diet plan &amp; ongoing support</h3>
+        <p>Receive a meal plan built for your numbers and your kitchen, with regular check-ins to adjust it as you progress.</p>
+      </li>
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Success stories ============ -->
+<section class="section tint" id="stories">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="kicker">Success stories</p>
+      <h2>Client success stories</h2>
+      <p>Every plan is different. Here's what clients say about theirs.</p>
+    </div>
+    <!-- Placeholders: replace each quote, name and result with a real client's words (with their permission), then delete the "Placeholder" tag. -->
+    <div class="stories-grid">
+      <article class="story featured reveal">
+        <div class="story-top"><span class="hl-tag">Highlight review</span><span class="ph-tag">Placeholder</span></div>
+        <svg class="qmark" width="44" height="36" viewBox="0 0 44 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 18 0l2 5c-6 2-9 6-9 12h8v19H0Zm24 0V22C24 9 31 2 42 0l2 5c-6 2-9 6-9 12h8v19H24Z" fill="currentColor"/></svg>
+        <blockquote>Your highlight review goes here: where you started, what changed in your eating, energy and weight, and what working with Dhruti felt like.</blockquote>
+        <div class="rchips"><span class="rchip">Result: add kg lost or gained</span><span class="rchip">Time: add weeks</span></div>
+        <div class="person"><span class="avatar">?</span><span><b>Your name</b><small>Client</small></span></div>
+      </article>
+      <article class="story reveal">
+        <div class="story-top"><span class="ph-tag">Placeholder</span></div>
+        <svg class="qmark" width="34" height="28" viewBox="0 0 44 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 18 0l2 5c-6 2-9 6-9 12h8v19H0Zm24 0V22C24 9 31 2 42 0l2 5c-6 2-9 6-9 12h8v19H24Z" fill="currentColor"/></svg>
+        <blockquote>A client's transformation story goes here, in their own words, with the result they're happy to share.</blockquote>
+        <div class="rchips"><span class="rchip">Result: add here</span></div>
+        <div class="person"><span class="avatar">?</span><span><b>Client name</b><small>City</small></span></div>
+      </article>
+      <article class="story reveal">
+        <div class="story-top"><span class="ph-tag">Placeholder</span></div>
+        <svg class="qmark" width="34" height="28" viewBox="0 0 44 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 18 0l2 5c-6 2-9 6-9 12h8v19H0Zm24 0V22C24 9 31 2 42 0l2 5c-6 2-9 6-9 12h8v19H24Z" fill="currentColor"/></svg>
+        <blockquote>A third client review goes here, such as better energy, PCOS or thyroid support, or building muscle.</blockquote>
+        <div class="rchips"><span class="rchip">Result: add here</span></div>
+        <div class="person"><span class="avatar">?</span><span><b>Client name</b><small>City</small></span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Booking ============ -->
+<section class="section" id="book">
+  <div class="container book-grid">
+    <div class="book-info reveal">
+      <p class="kicker">Consultation call</p>
+      <h2>Book your 1-on-1 consultation call</h2>
+      <p>Share a few details and a time that suits you. Dhruti will get back to you on WhatsApp to confirm your call.</p>
+      <h3 class="on-call">On the call, you'll cover</h3>
+      <ul class="checks">
+        <li>Your goals, daily routine and food preferences</li>
+        <li>What your BMI and calorie numbers mean for you</li>
+        <li>How your personalized plan and support will work</li>
+      </ul>
+    </div>
+
+    <div class="card book-card reveal">
+      <form id="bookForm" novalidate>
+        <div class="grid2">
+          <div class="field full">
+            <label for="bName">Name</label>
+            <input class="ctl" type="text" id="bName" name="name" autocomplete="name" placeholder="Your full name" aria-describedby="bNameErr">
+            <p class="err" id="bNameErr"></p>
+          </div>
+          <div class="field full">
+            <label for="bPhone">Phone / WhatsApp number</label>
+            <input class="ctl" type="tel" id="bPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" aria-describedby="bPhoneErr">
+            <p class="err" id="bPhoneErr"></p>
+          </div>
+          <div class="field">
+            <label for="bDate">Preferred date</label>
+            <input class="ctl" type="date" id="bDate" name="date" aria-describedby="bDateErr">
+            <p class="err" id="bDateErr"></p>
+          </div>
+          <div class="field">
+            <label for="bTime">Preferred time</label>
+            <select class="ctl" id="bTime" name="time" aria-describedby="bTimeErr">
+              <option value="" selected disabled>Choose a time</option>
+              <option>Morning (9 am – 12 pm)</option>
+              <option>Afternoon (12 – 4 pm)</option>
+              <option>Evening (4 – 8 pm)</option>
+            </select>
+            <p class="err" id="bTimeErr"></p>
+          </div>
+          <div class="field full">
+            <label for="bGoal">Primary health goal</label>
+            <select class="ctl" id="bGoal" name="goal" aria-describedby="bGoalErr">
+              <option value="" selected disabled>Choose your main goal</option>
+              <option>Weight loss</option>
+              <option>Maintain weight</option>
+              <option>Muscle gain</option>
+              <option>PCOS / thyroid support</option>
+              <option>Diabetes / blood sugar control</option>
+              <option>Better eating habits</option>
+            </select>
+            <p class="err" id="bGoalErr"></p>
+          </div>
+        </div>
+        <p class="attach" id="attach" hidden></p>
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Request Consultation Call</button>
+        <p class="fine">We'll open WhatsApp with your request so it reaches Dhruti directly.</p>
+      </form>
+
+      <div class="done" id="bookDone" hidden tabindex="-1">
+        <svg class="done-ic" width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#d1fae5"/><path id="doneTick" d="M23 37l9 9 17-18" fill="none" stroke="#047857" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 id="doneTitle">Thanks!</h3>
+        <p id="doneText"></p>
+        <div class="done-actions">
+          <a class="btn btn-primary" id="doneWa" href="#" target="_blank" rel="noopener">Open WhatsApp</a>
+          <button class="btn btn-ghost" type="button" id="doneEdit">Edit my request</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <a class="brand brand-foot" href="#top">
+        <svg class="logo" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10b981"/><path d="M11 29C11 18 18 11 30 11C30 23 23 29 13 29Z" fill="#fff"/><path d="M12.5 27.5L24 16" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="brand-text"><b>Dhruti Panchani</b><small>Dietitian &amp; Fitness Coach</small></span>
+      </a>
+      <p class="foot-about">Personal diet plans and fitness coaching, built around your body, your routine and your kitchen.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul class="foot-list">
+        <li><a href="#calculator">Free calculator</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#stories">Success stories</a></li>
+        <li><a href="#book">Book a call</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul class="foot-list">
+        <li><a data-wa href="https://wa.me/?text=Hi!%20I%20just%20checked%20my%20calorie%20score%20on%20your%20website%20and%20would%20like%20to%20know%20more%20about%20a%20personalized%20diet%20plan." target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+        <li data-optional><a data-phone data-text href="#"></a></li>
+        <li data-optional><a data-email data-text href="#"></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <div class="social">
+        <a data-optional data-instagram href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a data-wa href="https://wa.me/?text=Hi!%20I%20just%20checked%20my%20calorie%20score%20on%20your%20website%20and%20would%20like%20to%20know%20more%20about%20a%20personalized%20diet%20plan." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <p>© <span id="year">2026</span> Dhruti Panchani. All rights reserved.</p>
+    <p>Calculator results are estimates for healthy adults, not medical advice. · Site by <a href="https://jaghitlabs.com/" target="_blank" rel="noopener">Jaghit Labs</a></p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="https://wa.me/?text=Hi!%20I%20just%20checked%20my%20calorie%20score%20on%20your%20website%20and%20would%20like%20to%20know%20more%20about%20a%20personalized%20diet%20plan." target="_blank" rel="noopener" aria-label="Chat with Dhruti on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+  <span class="tip">Chat on WhatsApp</span>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script type="module" src="js/hero3d.js"></script>
+</body>
+</html>
