@@ -22,3 +22,5 @@ Plain HTML, CSS and JavaScript, with no build step.
 - The calculator shows BMI on the WHO and Asian scales, plus a daily macro split (Dhruti's 55% carbs, 20% protein, 25% fat).
 
 Hosted on GitHub Pages (branch `main`, root) behind Cloudflare at `dhruti.jaghitlabs.com`.
+
+When you change `css/style.css` or a file in `js/`, raise the `?v=` number on its link in `index.html` so browsers don't keep the old copy.
