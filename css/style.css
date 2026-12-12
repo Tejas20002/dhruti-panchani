@@ -89,6 +89,16 @@ a{color:inherit}
 .ring{position:absolute;inset:3%;border-radius:50%;border:1.5px dashed var(--em200);animation:spin 60s linear infinite}
 @keyframes morph{0%,100%{border-radius:46% 54% 52% 48%/48% 44% 56% 52%}50%{border-radius:54% 46% 44% 56%/52% 58% 42% 48%}}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* label shown when a 3D object is hovered or tapped (positioned by js/hero3d.js) */
+.tip3d{position:absolute;left:0;top:0;z-index:3;width:0;height:0;pointer-events:none}
+.tip3d-in{position:absolute;left:0;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:1px;white-space:nowrap;background:var(--ink);color:#fff;padding:8px 14px;border-radius:12px;box-shadow:0 14px 30px -12px rgba(15,23,42,.55);opacity:0;transform:translate(-50%,8px) scale(.92);transform-origin:50% 100%;transition:opacity .2s ease,transform .25s cubic-bezier(.3,1.5,.6,1)}
+.tip3d-in::after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;margin-left:-5px;background:var(--ink);transform:rotate(45deg);border-radius:2px}
+.tip3d-in b{font-size:15px;line-height:1.2}
+.tip3d-in span{font-size:12.5px;font-weight:600;color:var(--em300)}
+.tip3d.show .tip3d-in{opacity:1;transform:translate(-50%,0)}
+.tip3d.below .tip3d-in{bottom:auto;top:12px;transform:translate(-50%,-8px) scale(.92);transform-origin:50% 0}
+.tip3d.below .tip3d-in::after{bottom:auto;top:-5px}
+.tip3d.below.show .tip3d-in{transform:translate(-50%,0)}
 .demo{position:absolute;z-index:2;left:-4%;bottom:6%;width:256px;padding:12px 14px 14px;background:rgba(255,255,255,.95);border-radius:20px;box-shadow:0 22px 46px -18px rgba(15,23,42,.42);color:var(--ink)}
 .demo-top{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:8px}
 .demo-tag{font-size:11.5px;font-weight:800;color:var(--em800);background:var(--em100);padding:3px 9px;border-radius:999px;white-space:nowrap}

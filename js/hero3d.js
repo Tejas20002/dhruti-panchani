@@ -47,7 +47,8 @@ function build() {
     items.push({
       obj, scale, baseX: pos[0], baseY0: pos[1], baseY: pos[1],
       amp: opts.amp ?? 0.12, speed: opts.speed ?? 0.9, phase: Math.random() * Math.PI * 2,
-      spin: opts.spin ?? [0.15, 0.25, 0]
+      spin: opts.spin ?? [0.15, 0.25, 0],
+      k: 1, h: 1, sx: 1, sy: 1, jump: 0   // intro scale, hover scale, squash/stretch, jump height (animated by GSAP)
     });
   };
 
@@ -158,12 +159,14 @@ function build() {
 
   // --- loop (only while visible)
   const clock = new THREE.Clock();
-  let running = false, raf = 0, visible = true;
+  let running = false, raf = 0, visible = true, placeTip = null;
   const frame = () => {
     raf = requestAnimationFrame(frame);
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     for (const it of items) {
-      it.obj.position.y = it.baseY + Math.sin(t * it.speed + it.phase) * it.amp;
+      it.obj.position.y = it.baseY + Math.sin(t * it.speed + it.phase) * it.amp + it.jump;
+      const s = it.scale * it.k * it.h;
+      it.obj.scale.set(s * it.sx, s * it.sy, s * it.sx);
       it.obj.rotation.x += it.spin[0] * dt;
       it.obj.rotation.y += it.spin[1] * dt;
       it.obj.rotation.z += it.spin[2] * dt;
@@ -171,6 +174,7 @@ function build() {
     const scrollTilt = Math.min(window.scrollY / 900, 1) * 0.35;
     world.rotation.y += (target.x * 0.3 - world.rotation.y) * 0.05;
     world.rotation.x += (target.y * 0.18 + scrollTilt - world.rotation.x) * 0.05;
+    if (placeTip) placeTip();
     renderer.render(scene, camera);
   };
   const start = () => { if (running || reduce) return; running = true; clock.getDelta(); frame(); };
@@ -187,12 +191,111 @@ function build() {
   const gsap = window.gsap;
   if (gsap && !reduce) {
     items.forEach((it, i) => {
-      it.obj.scale.setScalar(0.001);
-      gsap.to(it.obj.scale, { x: it.scale, y: it.scale, z: it.scale, duration: 1.5, delay: 0.15 + i * 0.06, ease: 'elastic.out(1, 0.55)' });
+      it.k = 0.001;
+      gsap.to(it, { k: 1, duration: 1.5, delay: 0.15 + i * 0.06, ease: 'elastic.out(1, 0.55)' });
     });
   } else {
     renderer.render(scene, camera);
   }
+
+  // --- interaction: hover (mouse) or tap an object: it jumps, spins and shows a label
+  const tip = document.createElement('div');
+  tip.className = 'tip3d';
+  tip.innerHTML = '<div class="tip3d-in"><b></b><span></span></div>';
+  host.appendChild(tip);
+  const tipIn = tip.firstChild, tipB = tip.querySelector('b'), tipS = tip.querySelector('span');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const INFO = new Map([
+    [apple, { title: 'Nutrition', text: 'Plans built on your numbers', up: 1.05 }],
+    [broc, { title: 'Home food', text: 'Meals from your own kitchen', up: 1.1 }],
+    [bell, { title: 'Fitness', text: 'Coaching that fits your routine', up: 0.8 }]
+  ]);
+  const targets = [...INFO.keys()];
+  const itemOf = obj => items.find(it => it.obj === obj);
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tmp = new THREE.Vector3();
+  let tipFor = null, tipTimer = 0, hovered = null, played = false, below = false;
+
+  const pick = e => {
+    const r = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    let o = ray.intersectObjects(targets, true)[0]?.object;
+    while (o && !INFO.has(o)) o = o.parent;
+    return o ? itemOf(o) : null;
+  };
+  // where an object is on screen, in px from the hero art's top-left: its centre and the top of its label anchor
+  const where = it => {
+    const w = host.clientWidth, h = host.clientHeight, up = INFO.get(it.obj).up * it.scale;
+    it.obj.getWorldPosition(tmp).project(camera);
+    const x = (tmp.x + 1) / 2 * w, y = (1 - tmp.y) / 2 * h;
+    it.obj.getWorldPosition(tmp); tmp.y += up; tmp.project(camera);
+    const top = (1 - tmp.y) / 2 * h;
+    return { x, y, top, perUnit: (y - top) / up, w, h };
+  };
+  // free space above the hero art inside the hero section (which clips): lots on desktop, a few px on phones
+  const hero = host.closest('.hero') || host.parentElement;
+  const gapAbove = () => host.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+  placeTip = () => {
+    if (!tipFor) return;
+    const p = where(tipFor), half = tipIn.offsetWidth / 2 + 6;
+    const x = Math.min(p.w - half, Math.max(half, p.x));   // keep the label inside the hero art
+    const y = below ? Math.min(p.h - tipIn.offsetHeight - 16, p.y + (p.y - p.top) * 0.8)
+      : Math.max(tipIn.offsetHeight + 14 - gapAbove(), p.top);
+    tip.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  };
+  const hideTip = () => { tip.classList.remove('show'); tipFor = null; };
+  const showTip = (it, text, ms) => {
+    const info = INFO.get(it.obj);
+    tipB.textContent = info.title;
+    tipS.textContent = text || info.text;
+    tipFor = it;
+    below = where(it).top + gapAbove() < tipIn.offsetHeight + 16;   // no room above it (phones): label goes underneath
+    tip.classList.toggle('below', below);
+    placeTip();
+    tip.classList.add('show');
+    clearTimeout(tipTimer);
+    if (ms) tipTimer = setTimeout(hideTip, ms);
+  };
+  const poke = (it, text, ms = 2600) => {
+    showTip(it, text, hovered === it ? 0 : ms);
+    if (!gsap || reduce) return;
+    gsap.killTweensOf(it, 'jump,sx,sy');
+    const p = where(it), room = (p.top + (it.jump - 0.12) * p.perUnit) / p.perUnit - it.amp;   // jump only as high as the frame allows
+    gsap.timeline()
+      .to(it, { jump: Math.min(0.6, Math.max(0.15, room)), sx: 0.9, sy: 1.14, duration: 0.28, ease: 'power2.out' })
+      .to(it, { jump: 0, sx: 1, sy: 1, duration: 0.95, ease: 'bounce.out' });
+    gsap.to(it.obj.rotation, { y: '+=' + Math.PI * 2, duration: 1.1, ease: 'power3.inOut' });
+  };
+  const setHover = it => {
+    if (it === hovered) return;
+    if (hovered && gsap) gsap.to(hovered, { h: 1, duration: 0.35, ease: 'power2.out' });
+    hovered = it;
+    canvas.style.cursor = it ? 'pointer' : '';
+    if (!it) { hideTip(); return; }
+    played = true;
+    if (gsap && !reduce) gsap.to(it, { h: 1.12, duration: 0.35, ease: 'back.out(2)' });
+    showTip(it);
+  };
+  if (fine) {
+    canvas.addEventListener('pointermove', e => setHover(pick(e)));
+    canvas.addEventListener('pointerleave', () => setHover(null));
+  }
+  let down = null;   // a tap is a short press that didn't move (so scrolling past the hero never triggers it)
+  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  canvas.addEventListener('pointercancel', () => { down = null; });
+  canvas.addEventListener('pointerup', e => {
+    if (!down) return;
+    const tap = Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12 && performance.now() - down.t < 600;
+    down = null;
+    const it = tap && pick(e);
+    if (it) { played = true; poke(it); }
+  });
+  // once, if nobody has played yet: the apple hops and explains what to do
+  setTimeout(() => {
+    if (played || !visible || document.hidden) return;
+    poke(itemOf(apple), (fine ? 'Click' : 'Tap') + ' the apple, broccoli or dumbbell', 3800);
+  }, 4200);
+
   sync();
 }
 
