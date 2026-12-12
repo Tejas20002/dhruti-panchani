@@ -11,6 +11,13 @@
 <meta property="og:url" content="https://dhruti.jaghitlabs.com/">
 <meta property="og:title" content="Dhruti Panchani – Dietitian & Fitness Coach">
 <meta property="og:description" content="Check your BMI and daily calorie target free, then book a 1-on-1 consultation for a diet plan built just for you.">
+<meta property="og:site_name" content="Dhruti Panchani">
+<meta property="og:image" content="https://dhruti.jaghitlabs.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dhruti Panchani, dietitian and fitness coach: free BMI and calorie calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dhruti.jaghitlabs.com/img/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +48,7 @@
     </button>
     <nav id="navLinks" class="nav-links" aria-label="Main">
       <a href="#calculator">Calculator</a>
-      <a href="#stories">Success Stories</a>
+      <a href="#stories" data-stories hidden>Success Stories</a>
       <a href="#book" class="btn btn-primary btn-sm">Book a Call</a>
     </nav>
   </div>
@@ -71,7 +78,8 @@
       <div class="ring"></div>
       <div class="blob"></div>
       <canvas></canvas>
-      <div class="chip chip-a"><span class="chip-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg></span><span><b>Free BMI check</b><small>WHO categories</small></span></div>
+      <img class="still" alt="" width="520" height="520" hidden>
+      <div class="chip chip-a"><span class="chip-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg></span><span><b>Free BMI check</b><small>WHO &amp; Asian scales</small></span></div>
       <div class="chip chip-b"><span class="chip-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-6 1-9Z"/></svg></span><span><b>Daily calorie target</b><small>Mifflin-St Jeor method</small></span></div>
     </div>
   </div>
@@ -151,15 +159,27 @@
                 </svg>
                 <div class="bmi-num"><b id="bmiVal">–</b></div>
               </div>
-              <p class="cat-wrap"><span class="cat-chip" id="bmiCat">Waiting for your details</span></p>
-              <p class="bmi-range" id="bmiRange">A healthy BMI is 18.5 to 24.9.</p>
-              <p class="asian-note" id="asianNote" hidden>On the Asian scale Dhruti also uses, a BMI of 23 to 24.9 already counts as overweight.</p>
+              <div class="scales">
+                <div class="scale"><small>WHO scale</small><span class="cat-chip" id="bmiCat">Waiting</span></div>
+                <div class="scale"><small>Asian scale</small><span class="cat-chip" id="bmiCatAs">Waiting</span></div>
+              </div>
+              <p class="bmi-range" id="bmiRange">A healthy BMI is 18.5 to 24.9 on the WHO scale, or 18.5 to 22.9 on the Asian scale.</p>
+              <p class="asian-note">Indian health guidelines use the Asian scale, because health risks start at a lower BMI for South Asians.</p>
             </div>
             <div class="divider"></div>
             <div class="kcal-block">
               <h3 class="res-title">Your daily calorie target</h3>
               <p class="kcal"><b id="kcalVal">–</b><span>kcal / day</span></p>
               <p class="goal-note" id="goalNote">Based on the Mifflin-St Jeor equation.</p>
+              <div class="macros">
+                <p class="macros-title">How that splits up each day</p>
+                <div class="mbar">
+                  <div class="mcol mc-p"><i></i><b id="mP">– g</b><span>Protein · 20%</span></div>
+                  <div class="mcol mc-c"><i></i><b id="mC">– g</b><span>Carbs · 55%</span></div>
+                  <div class="mcol mc-f"><i></i><b id="mF">– g</b><span>Fat · 25%</span></div>
+                </div>
+                <p class="macros-note">Dhruti's standard split. She adjusts it to your goal and health in your plan.</p>
+              </div>
               <ul class="breakdown">
                 <li><span>Resting burn (BMR)</span><b id="bdBmr">–</b></li>
                 <li><span id="bdActLabel">With your activity</span><b id="bdTdee">–</b></li>
@@ -213,7 +233,7 @@
 </section>
 
 <!-- ============ Success stories ============ -->
-<section class="section tint" id="stories">
+<section class="section tint" id="stories" data-stories hidden>
   <div class="container">
     <div class="section-head reveal">
       <p class="kicker">Success stories</p>
@@ -307,6 +327,7 @@
         <p class="attach" id="attach" hidden></p>
         <button class="btn btn-primary btn-lg btn-block" type="submit">Request Consultation Call</button>
         <p class="fine">We'll open WhatsApp with your request so it reaches Dhruti directly.</p>
+        <p class="privacy">Your privacy: Dhruti uses these details only to arrange and follow up on your consultation. You can ask her to delete them at any time.</p>
       </form>
 
       <div class="done" id="bookDone" hidden tabindex="-1">
@@ -338,7 +359,7 @@
       <ul class="foot-list">
         <li><a href="#calculator">Free calculator</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a href="#stories">Success stories</a></li>
+        <li data-stories hidden><a href="#stories">Success stories</a></li>
         <li><a href="#book">Book a call</a></li>
       </ul>
     </div>

@@ -65,6 +65,13 @@
     if (b < 30) return { k: 'over', label: 'Overweight' };
     return { k: 'obese', label: 'Obese' };
   }
+  // Asian cut-offs (Indian consensus guidelines): overweight from 23, obese from 25
+  function asianCategory(b) {
+    if (b < 18.5) return { k: 'under', label: 'Underweight' };
+    if (b < 23) return { k: 'normal', label: 'Normal' };
+    if (b < 25) return { k: 'over', label: 'Overweight' };
+    return { k: 'obese', label: 'Obese' };
+  }
   function compute(d) {
     const m = d.height / 100;
     const bmi = d.weight / (m * m);
@@ -75,7 +82,10 @@
     let target = tdee + GOALS[d.goal].adj;
     const floored = target < floor;
     if (floored) target = floor;
-    return { bmi, cat: bmiCategory(bmi), bmr, tdee, target, floored, floor, low: 18.5 * m * m, high: 24.9 * m * m };
+    // Dhruti's standard split: 55% carbs, 20% protein, 25% fat (4, 4 and 9 kcal per gram)
+    const macros = { p: target * 0.20 / 4, c: target * 0.55 / 4, f: target * 0.25 / 9 };
+    return { bmi, cat: bmiCategory(bmi), asian: asianCategory(bmi), bmr, tdee, target, floored, floor, macros,
+      low: 18.5 * m * m, high: 24.9 * m * m, highAsian: 22.9 * m * m };
   }
   /*end*/
 
@@ -124,8 +134,8 @@
   let last = null;
   const results = $('#results'), ctaBox = $('#ctaBox');
 
-  const countTo = (el, to, dec = 0, prefix = '') => {
-    const show = v => { el.textContent = prefix + (dec ? v.toFixed(dec) : fmt(v)); };
+  const countTo = (el, to, dec = 0, suffix = '') => {
+    const show = v => { el.textContent = (dec ? v.toFixed(dec) : fmt(v)) + suffix; };
     if (!G) { show(to); return; }
     const o = { v: 0 };
     G.to(o, { v: to, duration: 1.1, ease: 'power2.out', onUpdate: () => show(o.v) });
@@ -153,11 +163,12 @@
     results.classList.remove('is-empty');
 
     countTo($('#bmiVal'), r.bmi, 1);
-    const chip = $('#bmiCat');
+    const chip = $('#bmiCat'), chipAs = $('#bmiCatAs');
     chip.className = 'cat-chip c-' + r.cat.k;
     chip.textContent = r.cat.label;
-    $('#bmiRange').textContent = `A healthy BMI for your height is 18.5 to 24.9, about ${Math.round(r.low)}–${Math.round(r.high)} kg.`;
-    $('#asianNote').hidden = !(r.bmi >= 23 && r.bmi < 25);
+    chipAs.className = 'cat-chip c-' + r.asian.k;
+    chipAs.textContent = r.asian.label;
+    $('#bmiRange').textContent = `A healthy weight for your height is about ${Math.round(r.low)}–${Math.round(r.high)} kg on the WHO scale, or ${Math.round(r.low)}–${Math.round(r.highAsian)} kg on the Asian scale.`;
     const rot = needleRot(r.bmi);
     if (G) G.to(needle, { rotation: rot, svgOrigin: '100 100', duration: 1.4, ease: 'elastic.out(1, 0.55)' });
     else needle.setAttribute('transform', `rotate(${rot} 100 100)`);
@@ -166,6 +177,7 @@
     $('#goalNote').textContent = r.floored
       ? `Set at ${fmt(r.floor)} kcal, the lowest we suggest without a dietitian's guidance.`
       : GOALS[d.goal].note;
+    countTo($('#mP'), r.macros.p, 0, ' g'); countTo($('#mC'), r.macros.c, 0, ' g'); countTo($('#mF'), r.macros.f, 0, ' g');
     $('#bdBmr').textContent = fmt(r.bmr) + ' kcal';
     $('#bdActLabel').textContent = `${ACT[d.activity].label} (× ${ACT[d.activity].f})`;
     $('#bdTdee').textContent = fmt(r.tdee) + ' kcal';
@@ -197,7 +209,7 @@
     const el = $('#attach');
     if (!last) { el.hidden = true; return; }
     el.hidden = false;
-    el.textContent = `Your calculator results will be included: BMI ${last.r.bmi.toFixed(1)} (${last.r.cat.label}) · ${fmt(Math.round(last.r.target / 10) * 10)} kcal a day`;
+    el.textContent = `Your calculator results will be included: BMI ${last.r.bmi.toFixed(1)} (Asian scale: ${last.r.asian.label}) · ${fmt(Math.round(last.r.target / 10) * 10)} kcal and ${Math.round(last.r.macros.p)} g protein a day`;
   }
 
   $('#ctaBook').addEventListener('click', () => {
@@ -242,7 +254,7 @@
     let msg = `Hi Dhruti! I'd like to book a consultation call.\n\nName: ${v.name}\nPhone/WhatsApp: ${v.phone}\nPreferred time: ${when}\nMain goal: ${v.goal}`;
     if (last) {
       const { d, r } = last;
-      msg += `\n\nMy calculator results: BMI ${r.bmi.toFixed(1)} (${r.cat.label}), ${fmt(Math.round(r.target / 10) * 10)} kcal/day target`
+      msg += `\n\nMy calculator results: BMI ${r.bmi.toFixed(1)} (WHO: ${r.cat.label}, Asian: ${r.asian.label}), ${fmt(Math.round(r.target / 10) * 10)} kcal/day target, ${Math.round(r.macros.p)} g protein`
            + ` (${d.gender}, ${d.age} yrs, ${d.height} cm, ${d.weight} kg, ${ACT[d.activity].label.toLowerCase()}, goal: ${GOALS[d.goal].label.toLowerCase()})`;
     }
     const url = waLink(msg);

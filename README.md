@@ -10,12 +10,15 @@ Live: https://dhruti.jaghitlabs.com/
    - `whatsapp`: Dhruti's number with country code, digits only (for example `91` followed by the 10-digit number). Until this is set, the WhatsApp buttons open WhatsApp's share screen and booking requests don't reach anyone.
    - `phone`, `email`, `instagram`: shown in the footer. Empty values are hidden.
    - `formEndpoint` (optional): a form service URL that also receives each booking as JSON.
-2. **Client stories:** in `index.html`, replace the three placeholder cards in `#stories` with real reviews (shared with each client's permission), then delete the `Placeholder` tags.
+2. **Client stories:** the section is hidden until real reviews arrive. In `index.html`, replace the three placeholder cards in `#stories` with real reviews (shared with each client's permission) and delete the `Placeholder` tags. Then remove `hidden` from the three elements marked `data-stories`: the section, the nav link and the footer link.
 
 ## Stack
 
 Plain HTML, CSS and JavaScript, with no build step.
 - [Three.js 0.170](https://threejs.org/) (ES module via import map) for the 3D hero in `js/hero3d.js`.
 - [GSAP 3.12.5](https://gsap.com/) + ScrollTrigger for entrance, scroll and result animations.
+- Three.js loads only when the hero is about to be seen, and never with data saver on or on 2G/3G. Those visitors get `img/hero-still.webp`, a still of the same scene.
+- `img/og.jpg` is the preview picture shown when the link is shared on WhatsApp, Instagram and other apps.
+- The calculator shows BMI on the WHO and Asian scales, plus a daily macro split (Dhruti's 55% carbs, 20% protein, 25% fat).
 
 Hosted on GitHub Pages (branch `main`, root) behind Cloudflare at `dhruti.jaghitlabs.com`.

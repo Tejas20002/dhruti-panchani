@@ -1,11 +1,18 @@
 // Hero 3D scene: a floating apple, dumbbell, broccoli, leaves and berries.
-// Runs only while the hero is on screen; falls back to the CSS blob if WebGL is unavailable.
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
+// Three.js (~170 KB gzipped) loads only when the hero is about to be seen, and never on slow
+// connections or with data saver on: those visitors get a still picture of the same scene.
+// The scene renders only while it is on screen.
 const host = document.getElementById('hero3d');
 const canvas = host && host.querySelector('canvas');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let THREE, RoomEnvironment;
+
+function showStill() {
+  if (!host) return;
+  host.classList.add('no-3d');
+  const img = host.querySelector('.still');
+  if (img && !img.getAttribute('src')) { img.src = 'img/hero-still.webp'; img.hidden = false; }
+}
 
 function build() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
@@ -183,7 +190,25 @@ function build() {
   sync();
 }
 
+const conn = navigator.connection;
+const slow = !!conn && (conn.saveData === true || /2g|3g/.test(conn.effectiveType || ''));
 if (host && canvas) {
-  try { build(); }
-  catch (err) { host.classList.add('no-3d'); console.warn('3D scene unavailable:', err); }
+  if (slow) showStill();
+  else {
+    const io = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      io.disconnect();
+      try {
+        [THREE, { RoomEnvironment }] = await Promise.all([
+          import('three'),
+          import('three/addons/environments/RoomEnvironment.js')
+        ]);
+        build();
+      } catch (err) {
+        console.warn('3D scene unavailable, showing the still picture:', err);
+        showStill();
+      }
+    }, { rootMargin: '200px' });
+    io.observe(host);
+  }
 }
