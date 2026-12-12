@@ -109,6 +109,49 @@
   const needleRot = b => (clampB(b) - BMIN) / (BMAX - BMIN) * 180 - 90;
   if (G) G.set(needle, { rotation: 0, svgOrigin: '100 100' });
 
+  /* ---------- hero: example result card ---------- */
+  // Examples where the WHO and Asian scales agree, one per goal.
+  const DEMO = [
+    { who: 'Woman, 34 · weight loss', d: { gender: 'female', age: 34, height: 156, weight: 76, activity: 'sedentary', goal: 'loss' } },
+    { who: 'Man, 30 · maintain weight', d: { gender: 'male', age: 30, height: 170, weight: 62, activity: 'moderate', goal: 'maintain' } },
+    { who: 'Woman, 22 · muscle gain', d: { gender: 'female', age: 22, height: 163, weight: 47, activity: 'light', goal: 'gain' } }
+  ].map(x => ({ ...x, r: compute(x.d), kcal: Math.round(compute(x.d).target / 10) * 10 }));
+  const demoEl = $('.demo');
+  if (demoEl) {
+    const dc = 60, dr = 46;
+    const dpt = b => [dc + dr * Math.cos(ang(b)), dc - dr * Math.sin(ang(b))];
+    const darc = (a, b) => { const [x1, y1] = dpt(a), [x2, y2] = dpt(b); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${dr} ${dr} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
+    $('#demoArcs').innerHTML = SEGS.map(([a, b, col], i) =>
+      `<path d="${darc(a + (i ? .4 : 0), b - (i < 3 ? .4 : 0))}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`).join('');
+    const dNeedle = $('#demoNeedle'), dBmi = $('#demoBmi'), dCat = $('#demoCat'), dKcal = $('#demoKcal'), dWho = $('#demoWho');
+    const setText = ex => { dWho.textContent = ex.who; dCat.className = 'cat-chip c-' + ex.r.cat.k; dCat.textContent = ex.r.cat.label; };
+    if (!G) {
+      setText(DEMO[0]);
+      dNeedle.setAttribute('transform', `rotate(${needleRot(DEMO[0].r.bmi)} 60 60)`);
+    } else {
+      G.set(dNeedle, { rotation: -90, svgOrigin: '60 60' });
+      dBmi.textContent = '0.0'; dKcal.textContent = '0';
+      let i = 0, timer = null, running = false;
+      const prev = { b: 12, k: 0 };
+      const show = () => {
+        const ex = DEMO[i];
+        setText(ex);
+        G.fromTo([dWho, dCat], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: .45, stagger: .08, ease: 'power2.out' });
+        G.to(dNeedle, { rotation: needleRot(ex.r.bmi), svgOrigin: '60 60', duration: 1.4, ease: 'elastic.out(1, 0.55)' });
+        G.to(prev, { b: ex.r.bmi, k: ex.kcal, duration: 1.1, ease: 'power2.out',
+          onUpdate: () => { dBmi.textContent = prev.b.toFixed(1); dKcal.textContent = fmt(Math.round(prev.k / 10) * 10); } });
+        i = (i + 1) % DEMO.length;
+        timer = G.delayedCall(4.4, show);
+      };
+      const start = delay => { if (running) return; running = true; timer = G.delayedCall(delay, show); };
+      const stop = () => { running = false; if (timer) timer.kill(); };
+      let first = true;
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { start(first ? 1.5 : .4); first = false; } else stop();
+      }).observe(demoEl);
+    }
+  }
+
   /* ---------- calculator ---------- */
   const form = $('#calcForm');
   const KEY = 'dp-calc-v1';
@@ -297,10 +340,25 @@
 
   /* ---------- page motion (GSAP) ---------- */
   if (G) {
-    G.from('.hero-copy > *', { y: 26, opacity: 0, duration: .85, stagger: .09, ease: 'power3.out', clearProps: 'all' });
-    G.from('.chip', { scale: .8, opacity: 0, duration: .7, delay: .7, stagger: .15, ease: 'back.out(1.8)' });
-    G.to('.chip-a', { y: -12, duration: 2.6, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.4 });
-    G.to('.chip-b', { y: 10, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.8 });
+    // headline: words rise one by one, then the marker draws under "Just for You"
+    G.from('.headline .w > span', { yPercent: 115, duration: .9, stagger: .055, ease: 'power4.out', delay: .1 });
+    G.fromTo('.hl-line path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .8, delay: .95, ease: 'power2.inOut' });
+    G.from('.hero-copy > :not(h1)', { y: 22, opacity: 0, duration: .8, stagger: .09, delay: .35, ease: 'power3.out', clearProps: 'all' });
+    G.from('.demo', { y: 24, opacity: 0, scale: .96, duration: .8, delay: .9, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
+    G.to('.demo', { y: -8, duration: 3, repeat: -1, yoyo: true, ease: 'sine.inOut', delay: 1.8 });
+
+    // main button leans towards the cursor (mouse and trackpad only)
+    const cta = $('#heroCta');
+    if (cta && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const xTo = G.quickTo(cta, 'x', { duration: .4, ease: 'power3' });
+      const yTo = G.quickTo(cta, 'y', { duration: .4, ease: 'power3' });
+      cta.addEventListener('pointermove', e => {
+        const r = cta.getBoundingClientRect();
+        xTo((e.clientX - (r.left + r.width / 2)) * .12);
+        yTo((e.clientY - (r.top + r.height / 2)) * .25);
+      });
+      cta.addEventListener('pointerleave', () => G.to(cta, { x: 0, y: 0, duration: .8, ease: 'elastic.out(1, 0.4)' }));
+    }
     G.from('.wa-float', { scale: 0, duration: .6, delay: 1.2, ease: 'back.out(2)', clearProps: 'transform' });
 
     if (window.ScrollTrigger) {

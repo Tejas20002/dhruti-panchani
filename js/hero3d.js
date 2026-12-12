@@ -45,7 +45,7 @@ function build() {
     if (opts.rot) obj.rotation.set(...opts.rot);
     world.add(obj);
     items.push({
-      obj, scale, baseY: pos[1],
+      obj, scale, baseX: pos[0], baseY0: pos[1], baseY: pos[1],
       amp: opts.amp ?? 0.12, speed: opts.speed ?? 0.9, phase: Math.random() * Math.PI * 2,
       spin: opts.spin ?? [0.15, 0.25, 0]
     });
@@ -76,7 +76,7 @@ function build() {
   appleLeaf.position.set(0.26, 0.92, 0.02);
   appleLeaf.rotation.set(0.3, 0.2, -1.1);
   apple.add(appleLeaf);
-  add(apple, [-1.15, 0.5, 0.3], 0.95, { spin: [0.05, 0.35, 0.03], amp: 0.14, speed: 0.8 });
+  add(apple, [-1.0, 0.75, 0.3], 0.95, { spin: [0.05, 0.35, 0.03], amp: 0.14, speed: 0.8 });
 
   // --- dumbbell
   const bell = new THREE.Group();
@@ -100,7 +100,7 @@ function build() {
     cap.position.x = s * 0.905;
     bell.add(cap);
   }
-  add(bell, [0.85, -1.15, 0.4], 1.0, { rot: [0.4, 0.5, -0.45], spin: [0.12, 0.2, 0.05], amp: 0.1, speed: 0.7 });
+  add(bell, [1.35, -0.75, 0.4], 1.0, { rot: [0.4, 0.5, -0.45], spin: [0.12, 0.2, 0.05], amp: 0.1, speed: 0.7 });
 
   // --- broccoli
   const broc = new THREE.Group();
@@ -115,7 +115,7 @@ function build() {
       f.position.set(x, y, z);
       broc.add(f);
     });
-  add(broc, [1.25, 1.15, -0.5], 1.0, { rot: [0.1, 0, -0.3], spin: [0.04, 0.3, 0.02], amp: 0.13, speed: 0.95 });
+  add(broc, [1.3, 1.2, -0.5], 1.0, { rot: [0.1, 0, -0.3], spin: [0.04, 0.3, 0.02], amp: 0.13, speed: 0.95 });
 
   // --- floating leaves
   [[-1.85, -1.05, 0.2, 0.75], [2.0, -0.05, -0.3, 0.6], [-0.15, 2.0, -0.7, 0.55], [-2.0, 1.75, -0.9, 0.5]].forEach(([x, y, z, s], i) => {
@@ -135,9 +135,15 @@ function build() {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.position.z = w / h < 1 ? 9.5 / (w / h) : 9.5;
+    const aspect = w / h, wide = aspect > 1.25;   // phones and tablets: short, wide frame above the headline
+    camera.aspect = aspect;
+    camera.position.z = aspect < 1 ? 9.5 / aspect : wide ? 7.9 : 9.5;
     camera.updateProjectionMatrix();
+    for (const it of items) {
+      it.obj.position.x = it.baseX * (wide ? 1.45 : 1);
+      it.baseY = it.baseY0 + (wide ? 0.2 : 0);
+      it.obj.position.y = it.baseY;
+    }
     if (!running) renderer.render(scene, camera);
   };
   const ro = new ResizeObserver(resize);
